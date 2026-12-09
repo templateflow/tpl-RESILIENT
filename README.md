@@ -89,7 +89,8 @@ T1w images and probability maps were written again from the authors' files, and 
 - T1 maps: the authors' values, stored the same way (within 6.6e-05).
 - Probability maps: the authors' values, as float32.
 
-The brain masks and tissue labels already held the authors' voxels (uint8) and keep them. All images
+The brain masks and tissue labels already held the authors' voxels and keep them, the masks as uint8
+and the tissue labels as unscaled int16 (they were uint8; `scripts/set_storage.py`). All images
 now carry NIfTI sform and qform codes 5 (template), not 4 (MNI152). The cohorts share one `res-1`
 resolution, 160 × 160 × 128 voxels of 0.19 mm; in `template_description.json` it has the origin of
 cohort 1, and cohorts 2 to 4 give their own. Their coordinates do not match those of Waxholm Space:

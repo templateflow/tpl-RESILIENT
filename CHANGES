@@ -15,6 +15,9 @@
     cohort-4/tpl-RESILIENT_cohort-4_res-1_desc-tissues_dseg.json,
     tpl-RESILIENT_cohorts.json, tpl-RESILIENT_cohorts.tsv,
     tpl-RESILIENT_desc-tissues_dseg.tsv.
+  - cohort-<N>/tpl-RESILIENT_cohort-<N>_res-1_desc-tissues_dseg.nii.gz (cohorts 1 to 4):
+    stored as int16 without scaling instead of uint8, as TemplateFlow 2.0 stores every
+    segmentation (scripts/set_storage.py); the labels are the same. README.md says so.
 
 ## Wed Dec  9 00:00:00 2026 - images from the authors' files
 The T1w images and probability maps are written again from the authors' files on OSF
