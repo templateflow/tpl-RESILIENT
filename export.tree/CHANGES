@@ -1,0 +1,41 @@
+2.0.0 2026-12-09
+  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 28 files renamed. .renames.tsv
+    lists the former names, which the TemplateFlow client serves, with a warning,
+    until its version 27.0.
+  - template_description.json: Authors as "Family I"; Curators as "Family I"; res
+    blocks follow the file names and the image headers; BIDSVersion 1.11.0,
+    TemplateFlowVersion 2.0.0.
+  - Licenses: License CC-BY-4.0 (was 'CC-BY-4.0 International'); LICENSE starts with
+    its SPDX-License-Identifier line, parts of its text updated.
+  - template_description.json: cohort corrected.
+  - New files: README.md,
+    cohort-1/tpl-RESILIENT_cohort-1_res-1_desc-tissues_dseg.json,
+    cohort-2/tpl-RESILIENT_cohort-2_res-1_desc-tissues_dseg.json,
+    cohort-3/tpl-RESILIENT_cohort-3_res-1_desc-tissues_dseg.json,
+    cohort-4/tpl-RESILIENT_cohort-4_res-1_desc-tissues_dseg.json,
+    tpl-RESILIENT_cohorts.json, tpl-RESILIENT_cohorts.tsv,
+    tpl-RESILIENT_desc-tissues_dseg.tsv.
+
+## Wed Dec  9 00:00:00 2026 - images from the authors' files
+The T1w images and probability maps are written again from the authors' files on OSF
+(https://osf.io/u4gtw/), revision 1 of 2021-02-17, the revision TemplateFlow took in September
+2021; T1 maps are added, and the masks and labels get new header codes:
+- T1w (4 cohorts): the authors' values plus 0.5, so that they run from 0 to about 0.8
+  (scripts/rescale_t1w.py), stored as int16 with scl_slope max / 32767 and scl_inter 0. The
+  copies of September 2021 held round(1e4 * x / P99.9(x)) cast to int16, and more than a million
+  voxels per cohort had wrapped around past -32768 to bright values.
+- desc-brain_T1w (4): the same values inside the authors' brain mask and 0 outside
+  (scripts/rescale_t1w.py with the mask). The copies of September 2021 were all zeros.
+- CSF, GM and WM probability maps (12): the authors' values as float32
+  (scripts/copy_probseg.py). The copies of September 2021 had each map stretched to
+  (x - min) / max, so the three summed to up to 1.09.
+- New T1 maps of cohorts 1 to 3, cohort-<N>/tpl-RESILIENT_cohort-<N>_res-1_T1map.nii.gz, from
+  the authors' files of 2021-10-15 (scripts/rescale_t1map.py), stored as int16 the same way.
+  Their values are in seconds (inferred: the authors do not state the unit). The authors
+  provide no T1 map for cohort 4.
+- Brain masks and tissue labels (8): data unchanged; scripts/set_xform_codes.py rewrites only
+  their sform and qform codes.
+Every image now carries sform and qform code 5 (template) instead of 4 (MNI152).
+The authors' second revision of October 2021 (the cohort-1 and cohort-2 T1w and the twelve
+probability maps) is not used: it comes without a brain mask, and its probability maps extend
+about 100,000 voxels beyond the masks of revision 1.
