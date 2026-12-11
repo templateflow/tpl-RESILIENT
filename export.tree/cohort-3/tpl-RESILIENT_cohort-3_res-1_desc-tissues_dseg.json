@@ -1,0 +1,3 @@
+{
+  "Description": "Tissue labels of this cohort (formerly atlas-WHS_desc-Cerebrum3TissueLabels): the regions of the Waxholm Space atlas, third edition, categorized as gray matter (1), white matter (2) or CSF (3), as MacNicol et al. (2022) describe. Regions with non-homogeneous tissue composition are left out, so the labels cover forebrain and midbrain structures, with no cerebellum."
+}

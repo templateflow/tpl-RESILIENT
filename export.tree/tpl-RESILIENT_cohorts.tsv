@@ -1,0 +1,5 @@
+cohort_id	description	age_min	age_max	age_units	age_reference	sample_size	sex
+cohort-1	3 months	11.86	14.43	weeks	postnatal	48	M
+cohort-2	5 months	21.86	24.43	weeks	postnatal	48	M
+cohort-3	11 months	48.86	51.43	weeks	postnatal	n/a	M
+cohort-4	17 months	71.86	74.14	weeks	postnatal	n/a	M
