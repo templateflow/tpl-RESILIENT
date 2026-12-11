@@ -7,7 +7,7 @@
     TemplateFlowVersion 2.0.0.
   - Licenses: License CC-BY-4.0 (was 'CC-BY-4.0 International'); LICENSE starts with
     its SPDX-License-Identifier line, parts of its text updated.
-  - template_description.json: cohort corrected.
+  - template_description.json: ReferencesAndLinks, cohort corrected.
   - New files: README.md,
     cohort-1/tpl-RESILIENT_cohort-1_res-1_desc-tissues_dseg.json,
     cohort-2/tpl-RESILIENT_cohort-2_res-1_desc-tissues_dseg.json,
